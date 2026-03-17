@@ -1,0 +1,27 @@
+@import url('https://fonts.googleapis.com/css2?family=Poppins:wght@400;500;600;700&display=swap');
+
+*{  
+    margin: 0;
+    padding: 0;
+    box-sizing: border-box;
+    font-family: 'Poppins', sans-serif;
+}
+.backgroundwrapper{
+    background-image:linear-gradient(0deg, rgba(156, 51, 68,1),rgba(156, 51, 68, 0.4)), url("images/signupbg.jpg");
+    background-size: cover;
+    background-repeat: no-repeat;
+    background-attachment: fixed;
+    overflow: hidden;
+    height: 100vh;
+}
+.wrapper{
+    display: flex;
+    justify-content: center;
+    align-items: center;
+    min-height: 0vh;
+    background: rgba(39, 39, 39, 0.4);
+}
+.cnav{
+ 
+
+}

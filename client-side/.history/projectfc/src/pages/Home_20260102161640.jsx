@@ -1,0 +1,134 @@
+import React from 'react'
+import Navvbar from './Navvbar'
+import { Link,useNavigate } from 'react-router-dom'
+import { useState,useContext } from 'react'
+import { loggedUserContext } from '../contextApi/UserContext' 
+
+
+
+function Home() {
+  const [hover,setHover]=useState(true)
+
+  const  id= Number(localStorage.getItem("user_id"))
+  const  username= localStorage.getItem("username")
+  console.log(`user_id:${id}`,`username:${username}`)
+ 
+  const {loggeduser}=useContext(loggedUserContext)  
+  return (
+    <>
+    <div style={{height:"75px"}} >
+      <Navvbar />
+    </div>
+      <div style={{backgroundColor:"rgb(239,234,234,0.7)",paddingTop:"3%",paddingLeft:"15%"}}>
+
+
+        <div   style={{backgroundColor:"lightblue",display:"flex",alignItems:"start"}}>
+
+            <div style={{backgroundColor:"lightyellow",color:"grey"}}>
+              <p style={{fontSize:"12px",fontWeight:"700",color:"black"}}>ONLINE SHOPPING</p>
+              <p style={{margin:"2px 0px"}}>Men</p>
+              <p style={{margin:"2px 0px"}}>Women</p>
+              <p style={{margin:"2px 0px"}}>Kids</p>
+              <p style={{margin:"2px 0px"}}>Home</p>
+              <p style={{margin:"2px 0px"}}>Beauty</p>
+              <p style={{margin:"2px 0px"}}>Gen-z</p>
+              <p style={{fontSize:"12px",fontWeight:"700",marginTop:"13%",color:"black"}}>USEFUL LINKS</p>
+              <p style={{margin:"2px 0px"}}>Blog</p>
+              <p style={{margin:"2px 0px"}}>Career</p>
+              <p style={{margin:"2px 0px"}}>Site Map</p>
+              <p style={{margin:"2px 0px"}}>Corporation Information</p>
+              <p style={{margin:"2px 0px"}}>Cleartrip</p>
+            
+
+            </div>
+
+
+
+            <div style={{backgroundColor:"lightyellow",marginLeft:"3%",color:"grey"}}>
+              <p style={{fontSize:"12px",fontWeight:"700",color:"black"}}>CUSTOMER POLICIES</p>
+              <p style={{margin:"2px 0px"}}>Contact Us</p>
+              <p style={{margin:"2px 0px"}}>FAQ</p>
+              <p style={{margin:"2px 0px"}}>T&C</p>
+              <p style={{margin:"2px 0px"}}>Terms Of Use</p>
+              <p style={{margin:"2px 0px"}}>Track Orders</p>
+              <p style={{margin:"2px 0px"}}>Shipping</p>
+              <p style={{margin:"2px 0px"}}>Cancellation</p>
+               <p style={{margin:"2px 0px"}}>Returns</p>
+              <p style={{margin:"2px 0px"}}>Privacy Policy</p>
+
+
+
+
+
+
+
+
+
+
+
+            </div>
+
+
+
+            <div style={{backgroundColor:"lightyellow",marginLeft:"3%"}}>
+              <p style={{fontSize:"12px",fontWeight:"700"}}>EXPERIENCE APP ON MOBILE</p>
+              <div>
+
+                <div style={{backgroundColor:"red",width:"85%",height:"15px"}}>
+                  <img src="" alt="no image" width= />
+                </div>
+
+
+
+
+
+              </div>
+            </div>
+            <div style={{backgroundColor:"lightyellow",marginLeft:"3%"}}>mmmmmm</div>
+
+        </div>
+
+
+        <div style={{backgroundColor:"lightcyan"}}>dfghjk</div>
+
+
+
+
+
+      </div>
+    <div style={{display:"flex",justifyContent:"space-evenly",alignItems:"center",width:"100%",height:"80vh",backgroundColor:"lightsalmon"}}>
+
+    
+
+    <Link to="/frontlistproduct/50" style={{textDecoration:"none",margin:"0px",padding:"0px"}}> 
+                      <div style={{width:"150px",padding:"5%",color:hover?"rgb(20,205,168)":"white",backgroundColor:hover?"white":"rgb(20,205,168)",textAlign:"center",borderRadius:"3px",fontWeight:"500",border:"1px solid rgb(20,205,168)"}} onMouseEnter={()=>{setHover(true)}} onMouseLeave={()=>{setHover(false)}}>
+                        <h1>50% offer</h1>
+                      </div>
+                      </Link> 
+
+    <Link to="/frontlistproduct/45" style={{textDecoration:"none",margin:"0px",padding:"0px"}}> 
+                      <div style={{width:"150px",padding:"5%",color:hover?"rgb(20,205,168)":"white",backgroundColor:hover?"white":"rgb(20,205,168)",textAlign:"center",borderRadius:"3px",fontWeight:"500",border:"1px solid rgb(20,205,168)"}} onMouseEnter={()=>{setHover(true)}} onMouseLeave={()=>{setHover(false)}}>
+                        <h1>45% offer</h1>
+                      </div>
+                      </Link> 
+
+    <Link to="/frontlistproduct/polo" style={{textDecoration:"none",margin:"0px",padding:"0px"}}> 
+                      <div style={{width:"150px",padding:"5%",color:hover?"rgb(20,205,168)":"white",backgroundColor:hover?"white":"rgb(20,205,168)",textAlign:"center",borderRadius:"3px",fontWeight:"500",border:"1px solid rgb(20,205,168)"}} onMouseEnter={()=>{setHover(true)}} onMouseLeave={()=>{setHover(false)}}>
+                        <h1>polo</h1>
+                      </div>
+                      </Link> 
+    <Link to="/frontlistproduct/roadster" style={{textDecoration:"none",margin:"0px",padding:"0px"}}> 
+                      <div style={{width:"170px",padding:"5%",color:hover?"rgb(20,205,168)":"white",backgroundColor:hover?"white":"rgb(20,205,168)",textAlign:"center",borderRadius:"3px",fontWeight:"500",border:"1px solid rgb(20,205,168)"}} onMouseEnter={()=>{setHover(true)}} onMouseLeave={()=>{setHover(false)}}>
+                        <h1>Roadster</h1>
+                      </div>
+                      </Link> 
+    
+
+    </div>
+    
+    
+    </>
+  )
+}
+
+export default Home

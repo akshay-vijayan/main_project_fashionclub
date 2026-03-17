@@ -1,0 +1,90 @@
+import React from 'react'
+import Navvbar from './Navvbar'
+import { Link,useNavigate } from 'react-router-dom'
+import { useState,useContext } from 'react'
+import { loggedUserContext } from '../contextApi/UserContext' 
+
+
+
+function Home() {
+  const [hover,setHover]=useState(true)
+
+  const  id= Number(localStorage.getItem("user_id"))
+  const  username= localStorage.getItem("username")
+  console.log(`user_id:${id}`,`username:${username}`)
+ 
+  const {loggeduser}=useContext(loggedUserContext)  
+  return (
+    <>
+    <div style={{height:"75px"}} >
+      <Navvbar />
+    </div>
+      <div style={{backgroundColor:"rgb(239,234,234,0.7)",paddingTop:"3%",paddingLeft:"15%"}}>
+
+
+        <div   style={{backgroundColor:"lightblue",display:"flex",alignItems:"start"}}>
+
+            <div style={{backgroundColor:"lightyellow"}}>
+              <p style={{fontSize:"11px",fontWeight:"700"}}>ONLINE SHOPPING</p>
+              <p style={{margin:"2px"}}>Men</p>
+              <p style={{margin:"2px"}}>Women</p>
+              <p style={{margin:"2px"}}>Kids</p>
+              <p style={{margin:"0px"}}>Home</p>
+              <p style={{margin:"0px"}}>Beauty</p>
+              <p style={{margin:"0px"}}>Gen-z</p>
+
+            </div>
+            <div style={{backgroundColor:"lightyellow",marginLeft:"3%"}}>
+              <p style={{fontSize:"11px",fontWeight:"700"}}>CUSTOMER POLICIES</p>
+            </div>
+            <div style={{backgroundColor:"lightyellow",marginLeft:"3%"}}>
+              <p style={{fontSize:"11px",fontWeight:"700"}}>EXPERIENCE APP ON MOBILE</p>
+            </div>
+            <div style={{backgroundColor:"lightyellow",marginLeft:"3%"}}>mmmmmm</div>
+
+        </div>
+
+
+        <div style={{backgroundColor:"lightcyan"}}>dfghjk</div>
+
+
+
+
+
+      </div>
+    <div style={{display:"flex",justifyContent:"space-evenly",alignItems:"center",width:"100%",height:"80vh",backgroundColor:"lightsalmon"}}>
+
+    
+
+    <Link to="/frontlistproduct/50" style={{textDecoration:"none",margin:"0px",padding:"0px"}}> 
+                      <div style={{width:"150px",padding:"5%",color:hover?"rgb(20,205,168)":"white",backgroundColor:hover?"white":"rgb(20,205,168)",textAlign:"center",borderRadius:"3px",fontWeight:"500",border:"1px solid rgb(20,205,168)"}} onMouseEnter={()=>{setHover(true)}} onMouseLeave={()=>{setHover(false)}}>
+                        <h1>50% offer</h1>
+                      </div>
+                      </Link> 
+
+    <Link to="/frontlistproduct/45" style={{textDecoration:"none",margin:"0px",padding:"0px"}}> 
+                      <div style={{width:"150px",padding:"5%",color:hover?"rgb(20,205,168)":"white",backgroundColor:hover?"white":"rgb(20,205,168)",textAlign:"center",borderRadius:"3px",fontWeight:"500",border:"1px solid rgb(20,205,168)"}} onMouseEnter={()=>{setHover(true)}} onMouseLeave={()=>{setHover(false)}}>
+                        <h1>45% offer</h1>
+                      </div>
+                      </Link> 
+
+    <Link to="/frontlistproduct/polo" style={{textDecoration:"none",margin:"0px",padding:"0px"}}> 
+                      <div style={{width:"150px",padding:"5%",color:hover?"rgb(20,205,168)":"white",backgroundColor:hover?"white":"rgb(20,205,168)",textAlign:"center",borderRadius:"3px",fontWeight:"500",border:"1px solid rgb(20,205,168)"}} onMouseEnter={()=>{setHover(true)}} onMouseLeave={()=>{setHover(false)}}>
+                        <h1>polo</h1>
+                      </div>
+                      </Link> 
+    <Link to="/frontlistproduct/roadster" style={{textDecoration:"none",margin:"0px",padding:"0px"}}> 
+                      <div style={{width:"170px",padding:"5%",color:hover?"rgb(20,205,168)":"white",backgroundColor:hover?"white":"rgb(20,205,168)",textAlign:"center",borderRadius:"3px",fontWeight:"500",border:"1px solid rgb(20,205,168)"}} onMouseEnter={()=>{setHover(true)}} onMouseLeave={()=>{setHover(false)}}>
+                        <h1>Roadster</h1>
+                      </div>
+                      </Link> 
+    
+
+    </div>
+    
+    
+    </>
+  )
+}
+
+export default Home

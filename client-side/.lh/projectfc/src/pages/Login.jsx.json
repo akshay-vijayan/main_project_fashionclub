@@ -1,0 +1,78 @@
+{
+    "sourceFile": "projectfc/src/pages/Login.jsx",
+    "activeCommit": 0,
+    "commits": [
+        {
+            "activePatchIndex": 15,
+            "patches": [
+                {
+                    "date": 1742047272503,
+                    "content": "Index: \n===================================================================\n--- \n+++ \n"
+                },
+                {
+                    "date": 1742047277867,
+                    "content": "Index: \n===================================================================\n--- \n+++ \n@@ -1,9 +1,9 @@\n import React from 'react'\r\n \r\n function Login() {\r\n   return (\r\n-    <div>Login</div>\r\n+    <div>Login</>\r\n   )\r\n }\r\n \r\n export default Login\n\\ No newline at end of file\n"
+                },
+                {
+                    "date": 1742047284329,
+                    "content": "Index: \n===================================================================\n--- \n+++ \n@@ -1,9 +1,9 @@\n import React from 'react'\r\n \r\n function Login() {\r\n   return (\r\n-    <div>Login</>\r\n+    <div>Login</div>\r\n   )\r\n }\r\n \r\n export default Login\n\\ No newline at end of file\n"
+                },
+                {
+                    "date": 1742047403651,
+                    "content": "Index: \n===================================================================\n--- \n+++ \n@@ -1,9 +1,9 @@\n import React from 'react'\r\n \r\n function Login() {\r\n   return (\r\n-    <div>Login</div>\r\n+    <div className='backgroundwrapper'>\r\n   )\r\n }\r\n \r\n export default Login\n\\ No newline at end of file\n"
+                },
+                {
+                    "date": 1742047409975,
+                    "content": "Index: \n===================================================================\n--- \n+++ \n@@ -1,9 +1,9 @@\n import React from 'react'\r\n \r\n function Login() {\r\n   return (\r\n-    <div className='backgroundwrapper'>\r\n+    <div className='backgroundwrapper'><div></div>\r\n   )\r\n }\r\n \r\n export default Login\n\\ No newline at end of file\n"
+                },
+                {
+                    "date": 1742047417391,
+                    "content": "Index: \n===================================================================\n--- \n+++ \n@@ -1,9 +1,20 @@\n import React from 'react'\r\n \r\n function Login() {\r\n   return (\r\n-    <div className='backgroundwrapper'><div></div>\r\n+    <div className='backgroundwrapper'>\r\n+\r\n+\r\n+\r\n+\r\n+\r\n+\r\n+\r\n+\r\n+\r\n+        \r\n+    </div>\r\n   )\r\n }\r\n \r\n export default Login\n\\ No newline at end of file\n"
+                },
+                {
+                    "date": 1742047526844,
+                    "content": "Index: \n===================================================================\n--- \n+++ \n@@ -2,8 +2,9 @@\n \r\n function Login() {\r\n   return (\r\n     <div className='backgroundwrapper'>\r\n+        \r\n \r\n \r\n \r\n \r\n@@ -11,9 +12,9 @@\n \r\n \r\n \r\n \r\n-        \r\n+\r\n     </div>\r\n   )\r\n }\r\n \r\n"
+                },
+                {
+                    "date": 1742047534123,
+                    "content": "Index: \n===================================================================\n--- \n+++ \n@@ -2,9 +2,9 @@\n \r\n function Login() {\r\n   return (\r\n     <div className='backgroundwrapper'>\r\n-        \r\n+        <div className=\"wrapper\"></div>\r\n \r\n \r\n \r\n \r\n"
+                },
+                {
+                    "date": 1742047843538,
+                    "content": "Index: \n===================================================================\n--- \n+++ \n@@ -2,19 +2,26 @@\n \r\n function Login() {\r\n   return (\r\n     <div className='backgroundwrapper'>\r\n-        <div className=\"wrapper\"></div>\r\n+        <div className=\"wrapper\">\r\n \r\n \r\n \r\n \r\n \r\n+            \r\n+        </div>\r\n \r\n \r\n \r\n \r\n \r\n+\r\n+\r\n+\r\n+\r\n+\r\n     </div>\r\n   )\r\n }\r\n \r\n"
+                },
+                {
+                    "date": 1742047858737,
+                    "content": "Index: \n===================================================================\n--- \n+++ \n@@ -8,9 +8,9 @@\n \r\n \r\n \r\n \r\n-            \r\n+\r\n         </div>\r\n \r\n \r\n \r\n@@ -19,9 +19,9 @@\n \r\n \r\n \r\n \r\n-\r\n+        </div>\r\n     </div>\r\n   )\r\n }\r\n \r\n"
+                },
+                {
+                    "date": 1742047877951,
+                    "content": "Index: \n===================================================================\n--- \n+++ \n@@ -3,15 +3,34 @@\n function Login() {\r\n   return (\r\n     <div className='backgroundwrapper'>\r\n         <div className=\"wrapper\">\r\n+        <nav className=\"nav\">\r\n+        <div className=\"nav-logo\">\r\n+            <p>Fashion Club .</p>\r\n+        </div>\r\n+        <div className=\"nav-menu\" id=\"navMenu\">\r\n+            <ul>\r\n+                <li><a href=\"#\" className=\"link active\">Home</a></li>\r\n+                <li><a href=\"#\" className=\"link\">Blog</a></li>\r\n+                <li><a href=\"#\" className=\"link\">Services</a></li>\r\n+                <li><a href=\"#\" className=\"link\">About</a></li>\r\n+            </ul>\r\n+        </div>\r\n+        <div className=\"nav-button\">\r\n+            <button className={`btnn ${isLogin?\"white-btn\":\"\" }`} id=\"loginBtn\" onClick={login}>Sign In</button>\r\n+            <button className={`btnn ${isLogin?\"\":\"white-btn\" }`} id=\"registerBtn\" onClick={register}>Sign Up</button>\r\n+        </div>\r\n+        <div className=\"nav-menu-btn\">\r\n+            <i className=\"bx bx-menu\" onClick=\"myMenuFunction()\"></i>\r\n+        </div>\r\n+    </nav>\r\n \r\n \r\n \r\n \r\n \r\n \r\n-        </div>\r\n \r\n \r\n \r\n \r\n@@ -19,8 +38,9 @@\n \r\n \r\n \r\n \r\n+\r\n         </div>\r\n     </div>\r\n   )\r\n }\r\n"
+                },
+                {
+                    "date": 1742047927821,
+                    "content": "Index: \n===================================================================\n--- \n+++ \n@@ -3,9 +3,9 @@\n function Login() {\r\n   return (\r\n     <div className='backgroundwrapper'>\r\n         <div className=\"wrapper\">\r\n-        <nav className=\"nav\">\r\n+        <nav className=\"navv\">\r\n         <div className=\"nav-logo\">\r\n             <p>Fashion Club .</p>\r\n         </div>\r\n         <div className=\"nav-menu\" id=\"navMenu\">\r\n"
+                },
+                {
+                    "date": 1742047954555,
+                    "content": "Index: \n===================================================================\n--- \n+++ \n@@ -3,9 +3,9 @@\n function Login() {\r\n   return (\r\n     <div className='backgroundwrapper'>\r\n         <div className=\"wrapper\">\r\n-        <nav className=\"navv\">\r\n+        <div className=\"navv\">\r\n         <div className=\"nav-logo\">\r\n             <p>Fashion Club .</p>\r\n         </div>\r\n         <div className=\"nav-menu\" id=\"navMenu\">\r\n"
+                },
+                {
+                    "date": 1742047960340,
+                    "content": "Index: \n===================================================================\n--- \n+++ \n@@ -22,9 +22,9 @@\n         </div>\r\n         <div className=\"nav-menu-btn\">\r\n             <i className=\"bx bx-menu\" onClick=\"myMenuFunction()\"></i>\r\n         </div>\r\n-    </nav>\r\n+    </div>\r\n \r\n \r\n \r\n \r\n"
+                },
+                {
+                    "date": 1742047976004,
+                    "content": "Index: \n===================================================================\n--- \n+++ \n@@ -3,9 +3,9 @@\n function Login() {\r\n   return (\r\n     <div className='backgroundwrapper'>\r\n         <div className=\"wrapper\">\r\n-        <nav className=\"navv\">\r\n+        <nav className=\"nav\">\r\n         <div className=\"nav-logo\">\r\n             <p>Fashion Club .</p>\r\n         </div>\r\n         <div className=\"nav-menu\" id=\"navMenu\">\r\n"
+                },
+                {
+                    "date": 1742048069912,
+                    "content": "Index: \n===================================================================\n--- \n+++ \n@@ -16,9 +16,9 @@\n                 <li><a href=\"#\" className=\"link\">About</a></li>\r\n             </ul>\r\n         </div>\r\n         <div className=\"nav-button\">\r\n-            <button className=\"btnn white\" id=\"loginBtn\" >Sign In</button>\r\n+            <button className=\"btnn white-\" id=\"loginBtn\" >Sign In</button>\r\n             <button className={`btnn ${isLogin?\"\":\"white-btn\" }`} id=\"registerBtn\">Sign Up</button>\r\n         </div>\r\n         <div className=\"nav-menu-btn\">\r\n             <i className=\"bx bx-menu\" onClick=\"myMenuFunction()\"></i>\r\n"
+                }
+            ],
+            "date": 1742047272503,
+            "name": "Commit-0",
+            "content": "import React from 'react'\r\n\r\nfunction Login() {\r\n  return (\r\n    <div>Login</div>\r\n  )\r\n}\r\n\r\nexport default Login"
+        }
+    ]
+}

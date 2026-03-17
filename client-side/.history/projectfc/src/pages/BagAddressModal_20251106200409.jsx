@@ -1,0 +1,164 @@
+import React from 'react'
+import { useState,useEffect } from 'react';
+import Button from 'react-bootstrap/Button';
+import Modal from 'react-bootstrap/Modal';
+import { toast } from "react-toastify"
+import { getOneProduct,addBagItem,removewproduct } from '../services/fetchApi';
+import { useNavigate } from 'react-router-dom';
+
+function BagAddressModal({mid}) {
+    const header={"Authorization":`Token ${localStorage.getItem("token")}`}
+    const [product,setProduct]=useState({})
+
+    useEffect(()=>{
+        getOneProduct(header,mid).then((res)=>{
+            // console.log(res.data)
+            setProduct(res.data)
+        }).catch((error)=>{
+            console.log(error.response?.data)
+        })
+    },[])
+        console.log(product)
+        console.log(product.price)
+    const [paint,setPaint]=useState()
+    const [sel,setsel]=useState(false)
+    const [hover2,setHover2]=useState("none")
+    const [tempData,setTempData]=useState("")
+        
+    const [selectedOption,setSelectedOption]=useState("")
+    const addSize=(option1,value)=>{
+            setsel(option1)
+            const damt=(product.price)*(product.discount/100)
+            const tamt=product.price-damt
+            setTempData({...tempData,size:value,damount:damt,total_amount:tamt})   
+        }
+            
+        console.log(tempData)
+    
+    const moveToBag=()=>{   
+                addBagItem(header,product.id,tempData).then((res)=>{
+                    console.log(res.data)
+                    handleClose()  
+                }).catch((error)=>{
+                    console.log(error.response?.data)
+                })
+
+                
+                removewproduct(header,product.id).then((res)=>{
+                        console.log(res.data)
+                    toast.success("Moved To Bag")                
+                    }).catch((error)=>{
+                        console.log(error.response?.data)
+                    })
+                
+    }
+
+     const istyle={
+          position:"relative",fontSize:"18px",color:paint===true?"white":"black",marginTop:"3px" ,bottom:"2px" ,right:"1px" 
+      }
+      
+    const exbutton={backgroundColor:"transparent",color:"rgb(20,205,168)",
+            fontSize:"11px",fontWeight:"700",width:"140px",padding:"7% ",
+            border:"1px solid rgb(20,205,168)",borderRadius:"5px"}
+
+
+
+
+
+
+
+
+
+
+
+
+    const mtitle={
+        backgroundColor:"rgb(225, 220, 220)",
+        fontSize:"24px",
+        fontWeight:"bold",
+        color:"black"
+    }
+    const mfooter={
+        backgroundColor:"rgb(225, 220, 220)",
+        display:"flex",
+        justifyContent:"space-evenly",
+        
+    }
+
+  
+    
+    const mbody={
+        backgroundColor:"rgba(255, 255, 255, 1)" ,padding:"2% 2% 1px 0px"     
+    }
+
+    const [show, setShow] = useState(false);
+
+    const handleClose = () => setShow(false);
+    const handleShow = () => setShow(true);
+
+  return (
+    <> <Button style={exbutton} variant=""  onClick={handleShow} onMouseEnter={()=>{setPaint(true)}} onMouseLeave={()=>{setPaint(false)}}>
+            CHANGE ADDRESS
+        </Button>
+
+  <Modal show={show} onHide={handleClose} >
+    
+    <Modal.Header closeButton style={mtitle}>
+      <Modal.Title >Select Address</Modal.Title>
+    </Modal.Header>
+
+    <Modal.Body style={mbody}>
+        <div style={{backgroundColor:"",marginLeft:"2%"}}>
+                <div  style={{border:"1px solid lightgrey",backgroundColor:"yellowgreen"}}>
+            <label>
+                <input
+                    type="radio"
+                    value="S"
+                    checked={selectedOption === "S"}
+                    onChange={(e) => {
+                            const nvalue=e.target.value
+                            setSelectedOption(nvalue);addSize("option1",nvalue)
+                            }}
+                    onMouseEnter={()=>{setHover2("S")}}
+                    onMouseLeave={()=>{setHover2("none")}}
+                    style={{appearance:"none",width:"477px",height:"50px",backgroundColor:hover2==="S"?"rgb(239,234,234)":"white",border:sel==="option1"?"2px solid rgba(240, 20, 20, 0.6)":"1px solid grey"}}
+                 />
+                <span style={{marginLeft:"5px",fontSize:"16px",fontWeight:"500",color:sel==="option1"?"rgba(240, 20, 20, 0.94)":"black",position:"relative",bottom:"19px",right:"3px"}}>S</span>
+            </label>
+
+            </div>
+
+            <label>
+                <input
+                    type="radio"
+                    value="L"
+                    checked={selectedOption === "L"}
+                   onChange={(e) => {
+                        const nvalue=e.target.value
+                        setSelectedOption(nvalue);addSize("option3",nvalue)
+                    }}
+                    onMouseEnter={()=>{setHover2("L")}}
+                    onMouseLeave={()=>{setHover2("none")}}
+                    style={{appearance:"none",width:"50px",height:"50px",backgroundColor:hover2==="L"?"rgb(239,234,234)":"white",borderRadius:"50%",border:sel==="option3"?"2px solid rgba(240, 20, 20, 0.6)":"1px solid grey"}}
+                />
+                <span style={{marginLeft:"5px",fontSize:"16px",fontWeight:"500",color:sel==="option3"?"rgba(240, 20, 20, 0.94)":"black",position:"relative",bottom:"19px",right:"34px"}}>L</span>
+            </label>
+     
+        </div> 
+
+               
+    </Modal.Body>
+
+    <Modal.Footer style={mfooter}>
+            <Button  variant="secondary" onClick={handleClose}>
+                    No    
+                </Button>
+                <Button  variant="secondary" onClick={moveToBag}>
+                    Yes
+                </Button>            
+    </Modal.Footer>
+  </Modal></>
+  )
+}
+
+export default BagAddressModal

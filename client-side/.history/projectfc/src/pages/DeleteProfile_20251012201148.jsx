@@ -1,0 +1,78 @@
+import React from 'react'
+import { useState } from 'react';
+import Button from 'react-bootstrap/Button';
+import Form from 'react-bootstrap/Form';
+import Modal from 'react-bootstrap/Modal';
+import { toast } from "react-toastify"
+
+function DeleteProfile() {
+
+    const formData=()=>{ 
+        addProduct(form).then((res)=>{
+          console.log(res.data)
+          toast.warning("Product added")
+          handleClose()
+        })   
+    }
+    const mandp={
+      margin:"0px",
+      padding:"0px"
+    }
+
+    const mtitle={
+        backgroundColor:"rgb(225, 220, 220)",
+        fontSize:"24px",
+        fontWeight:"bold",
+        color:"black"
+    }
+    const mfooter={
+        backgroundColor:"rgb(225, 220, 220)",
+        display:"flex",
+        justifyContent:"space-between",
+        
+    }
+
+    const exportbutton={
+        fontSize:"15px",
+        width:"50px"
+    }
+    
+    const mbody={
+        backgroundColor:"rgba(255, 255, 255, 1)"      
+    }
+
+    const [show, setShow] = useState(false);
+
+    const handleClose = () => setShow(false);
+    const handleShow = () => setShow(true);
+
+  return (
+    <> <Button style={exportbutton} variant="" className="p-1" onClick={handleShow}>
+    Delete Account
+  </Button>
+
+  <Modal show={show} onHide={handleClose} >
+    
+    <Modal.Header closeButton style={mtitle}>
+      <Modal.Title >Warning</Modal.Title>
+    </Modal.Header>
+    <Modal.Body style={mbody}>
+                <Form >
+                    <Form.Group className="mb-1" controlId="exampleForm.ControlInput1">
+                    <Form.Label style={mandp}>Product Name</Form.Label>
+                    </Form.Group>
+                </Form>
+    </Modal.Body>
+    <Modal.Footer style={mfooter}>
+            <Button  variant="secondary" onClick={handleClose}>
+                    Close
+                </Button>
+                <Button  variant="secondary" onClick={formData}>
+                    Save Changes
+                </Button>            
+    </Modal.Footer>
+  </Modal></>
+  )
+}
+
+export default DeleteProfile

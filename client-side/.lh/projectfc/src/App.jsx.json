@@ -1,0 +1,62 @@
+{
+    "sourceFile": "projectfc/src/App.jsx",
+    "activeCommit": 0,
+    "commits": [
+        {
+            "activePatchIndex": 11,
+            "patches": [
+                {
+                    "date": 1742046242920,
+                    "content": "Index: \n===================================================================\n--- \n+++ \n"
+                },
+                {
+                    "date": 1742046250039,
+                    "content": "Index: \n===================================================================\n--- \n+++ \n@@ -1,7 +1,7 @@\n import './App.css'\n import { Routes,Route } from \"react-router-dom\"\n-import Signup2 from './pages/Signup'\n+import <Signup2 from './pages/Signup'\n import Home from './pages/Home'\n import Admin from './pages/Admin'\n import {ToastContainer} from 'react-toastify'\n import 'react-toastify/dist/ReactToastify.css';\n"
+                },
+                {
+                    "date": 1742046257841,
+                    "content": "Index: \n===================================================================\n--- \n+++ \n@@ -1,7 +1,7 @@\n import './App.css'\n import { Routes,Route } from \"react-router-dom\"\n-import <Signup2 from './pages/Signup'\n+import Signup2 from './pages/Signup'\n import Home from './pages/Home'\n import Admin from './pages/Admin'\n import {ToastContainer} from 'react-toastify'\n import 'react-toastify/dist/ReactToastify.css';\n@@ -10,9 +10,9 @@\n \n   return (\n     <>\n     <Routes>\n-      <Route path='/' element={<Signup/>}   />\n+      <Route path='/' element={<Signup2/>}   />\n       <Route path='home' element={<Home/>}/>\n       <Route path='admin' element={<Admin/>}/>\n \n \n"
+                },
+                {
+                    "date": 1742047035930,
+                    "content": "Index: \n===================================================================\n--- \n+++ \n@@ -1,7 +1,7 @@\n import './App.css'\n import { Routes,Route } from \"react-router-dom\"\n-import Signup2 from './pages/Signup'\n+import Signup2 from './pages/Signup2'\n import Home from './pages/Home'\n import Admin from './pages/Admin'\n import {ToastContainer} from 'react-toastify'\n import 'react-toastify/dist/ReactToastify.css';\n"
+                },
+                {
+                    "date": 1742047132712,
+                    "content": "Index: \n===================================================================\n--- \n+++ \n@@ -1,7 +1,7 @@\n import './App.css'\n import { Routes,Route } from \"react-router-dom\"\n-import Signup2 from './pages/Signup2'\n+import Signup2 from './pages/Signup'\n import Home from './pages/Home'\n import Admin from './pages/Admin'\n import {ToastContainer} from 'react-toastify'\n import 'react-toastify/dist/ReactToastify.css';\n"
+                },
+                {
+                    "date": 1742047299121,
+                    "content": "Index: \n===================================================================\n--- \n+++ \n@@ -1,7 +1,8 @@\n import './App.css'\n import { Routes,Route } from \"react-router-dom\"\n-import Signup2 from './pages/Signup'\n+import Signup from './pages/Signup'\n+import Login from './pages/Login'\n import Home from './pages/Home'\n import Admin from './pages/Admin'\n import {ToastContainer} from 'react-toastify'\n import 'react-toastify/dist/ReactToastify.css';\n@@ -10,9 +11,9 @@\n \n   return (\n     <>\n     <Routes>\n-      <Route path='/' element={<Signup2/>}   />\n+      <Route path='/' element={<Signup/>}   />\n       <Route path='home' element={<Home/>}/>\n       <Route path='admin' element={<Admin/>}/>\n \n \n"
+                },
+                {
+                    "date": 1742047305656,
+                    "content": "Index: \n===================================================================\n--- \n+++ \n@@ -11,8 +11,9 @@\n \n   return (\n     <>\n     <Routes>\n+      rou\n       <Route path='/' element={<Signup/>}   />\n       <Route path='home' element={<Home/>}/>\n       <Route path='admin' element={<Admin/>}/>\n \n"
+                },
+                {
+                    "date": 1742047311627,
+                    "content": "Index: \n===================================================================\n--- \n+++ \n@@ -11,10 +11,10 @@\n \n   return (\n     <>\n     <Routes>\n-      rou\n       <Route path='/' element={<Signup/>}   />\n+      \n       <Route path='home' element={<Home/>}/>\n       <Route path='admin' element={<Admin/>}/>\n \n \n"
+                },
+                {
+                    "date": 1742047317183,
+                    "content": "Index: \n===================================================================\n--- \n+++ \n@@ -11,10 +11,10 @@\n \n   return (\n     <>\n     <Routes>\n+      Route\n       <Route path='/' element={<Signup/>}   />\n-      \n       <Route path='home' element={<Home/>}/>\n       <Route path='admin' element={<Admin/>}/>\n \n \n"
+                },
+                {
+                    "date": 1742047327907,
+                    "content": "Index: \n===================================================================\n--- \n+++ \n@@ -11,9 +11,9 @@\n \n   return (\n     <>\n     <Routes>\n-      Route\n+      <Route path=\"\"/></Route>\n       <Route path='/' element={<Signup/>}   />\n       <Route path='home' element={<Home/>}/>\n       <Route path='admin' element={<Admin/>}/>\n \n"
+                },
+                {
+                    "date": 1742047334978,
+                    "content": "Index: \n===================================================================\n--- \n+++ \n@@ -11,9 +11,9 @@\n \n   return (\n     <>\n     <Routes>\n-      <Route path=\"\"/></Route>\n+      <Route path=\"\" element/>\n       <Route path='/' element={<Signup/>}   />\n       <Route path='home' element={<Home/>}/>\n       <Route path='admin' element={<Admin/>}/>\n \n"
+                },
+                {
+                    "date": 1742047340696,
+                    "content": "Index: \n===================================================================\n--- \n+++ \n@@ -11,9 +11,9 @@\n \n   return (\n     <>\n     <Routes>\n-      <Route path=\"\" element={,}/>\n+      <Route path=\"\" element={}/>\n       <Route path='/' element={<Signup/>}   />\n       <Route path='home' element={<Home/>}/>\n       <Route path='admin' element={<Admin/>}/>\n \n"
+                }
+            ],
+            "date": 1742046242920,
+            "name": "Commit-0",
+            "content": "import './App.css'\nimport { Routes,Route } from \"react-router-dom\"\nimport Signup2 from './pages/Signup'\nimport Home from './pages/Home'\nimport Admin from './pages/Admin'\nimport {ToastContainer} from 'react-toastify'\nimport 'react-toastify/dist/ReactToastify.css';\nfunction App() {\n \n\n  return (\n    <>\n    <Routes>\n      <Route path='/' element={<Signup/>}   />\n      <Route path='home' element={<Home/>}/>\n      <Route path='admin' element={<Admin/>}/>\n\n\n    </Routes>\n    <ToastContainer/>\n\n    \n    </>\n  )\n}\n\nexport default App\n"
+        }
+    ]
+}

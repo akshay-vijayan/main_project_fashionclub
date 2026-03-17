@@ -1,0 +1,15 @@
+from django.urls import path
+# from rest_framework.authtoken import views as tik
+from .views import UserRegistrationViewSet,UserProfileModelView,CustomAuthToken
+from rest_framework.routers import DefaultRouter
+router=DefaultRouter()
+router.register("userregistration",UserRegistrationViewSet,basename="userregistration")
+router.register("userprofile",UserProfileModelView,basename="userprofile")
+router.register("useraddress",)
+urlpatterns=[
+    
+      # path("temtoken",tik.obtain_auth_token),
+      path("token",CustomAuthToken.as_view(),name="token")
+
+
+      ]+router.urls

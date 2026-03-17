@@ -1,0 +1,63 @@
+import React from 'react'
+
+function Select() {
+  
+      
+       
+  return (
+    <>
+    <div>
+      <h2>Form Example</h2>
+      <form onSubmit={handleSubmit}>
+        <div>
+          <label>
+            Model:
+            <input
+              type="text"
+              name="model"
+              value={formData.model}
+              onChange={handleInputChange}
+              required
+            />
+          </label>
+        </div>
+        <div>
+          <label>
+            Year:
+            <input
+              type="number"
+              name="year"
+              value={formData.year}
+              onChange={handleInputChange}
+              required
+            />
+          </label>
+        </div>
+        <div>
+          <label>
+            Color:
+            <select
+              name="color"
+              value={formData.color}
+              onChange={handleInputChange}
+              required
+            >
+              <option value="" disabled>
+                Select a color
+              </option>
+              {colors.map((color, index) => (
+                <option key={index} value={color}>
+                  {color}
+                </option>
+              ))}
+            </select>
+          </label>
+        </div>
+        <button type="submit">Submit</button>
+      </form>
+    </div>
+    </>
+  )
+}
+
+export default Select

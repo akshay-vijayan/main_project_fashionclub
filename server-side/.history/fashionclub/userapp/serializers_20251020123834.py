@@ -1,0 +1,35 @@
+from rest_framework import serializers
+from django.contrib.auth.models import User
+from .models import UserProfile,UserAddress
+
+
+class UserRegistrationSerilaizer(serializers.ModelSerializer):
+    class Meta:
+        model=User
+        fields=["username","password","email"]
+
+    def create(self, validated_data):
+        return User.objects.create_user(**validated_data)
+    
+class UserProfileSerializer(serializers.ModelSerializer):
+    useraddress=
+    class Meta:
+        model=UserProfile
+        fields="__all__"
+        read_only_fields=["user","useraddress"]
+    def create(self, validated_data):
+        user=self.context.get("user")
+        print(user)
+        print(user.is_authenticated)
+        return UserProfile.objects.create(user=user,**validated_data)
+
+class UserAddressSerializer(serializers.ModelSerializer):
+    lmark=serializers.CharField(required=False,allow_blank=True)
+    region=serializers.CharField(required=False,allow_blank=True)
+    class Meta:
+        model=UserAddress
+        fields="__all__"
+        read_only_fields=["puser","default"]
+    def create(self, validated_data):
+        userprofile=self.context.get("userprofile")
+        return UserAddress.objects.create(puser=userprofile,**validated_data)

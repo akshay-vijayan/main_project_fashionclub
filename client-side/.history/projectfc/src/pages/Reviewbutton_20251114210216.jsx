@@ -1,0 +1,88 @@
+import React from 'react'
+import { useState } from 'react';
+import Button from 'react-bootstrap/Button';
+import Form from 'react-bootstrap/Form';
+import Modal from 'react-bootstrap/Modal';
+import { toast } from "react-toastify"
+import { productReview } from '../services/fetchApi';
+
+function Reviewbutton() {
+    const header={"Authorization":`Token ${localStorage.getItem("token")}`}
+    const review=()=>{ 
+        productReview(header,id,data).then((res)=>{
+          console.log(res.data)
+          toast.warning("Reviewed")
+          handleClose()
+        })   
+    }
+    const mandp={
+      margin:"0px",
+      padding:"0px",
+      fontWeight:"500"
+    }
+
+    const mtitle={
+        backgroundColor:"rgba(121, 119, 119, 0.52)",
+        fontSize:"24px",
+        fontWeight:"bold",
+        color:"black",
+    
+    }
+    const mfooter={
+        backgroundColor:"rgb(225, 220, 220)",
+        display:"flex",
+        justifyContent:"space-evenly",
+       
+       
+        
+    }
+      const mborder={
+        width:"99%",
+        borderRadius:"5px",
+        backgroundColor:"rgb(225, 220, 220)"
+    }
+
+    const exportbutton={
+       backgroundColor:"Transparent",border:"none",color:"green",fontWeight:"500",padding:"0px"
+    }
+    
+    const mbody={
+        backgroundColor:"rgb(225, 220, 220)",
+        paddingLeft:"20px" 
+    }
+
+    const [show, setShow] = useState(false);
+
+    const handleClose = () => setShow(false);
+    const handleShow = () => setShow(true);
+
+  return (
+    <> <Button style={exportbutton} variant=""  onClick={handleShow}>
+    Write Review
+  </Button>
+
+  <Modal show={show} onHide={handleClose} >
+    
+    <Modal.Header closeButton style={mtitle}>
+      <Modal.Title >Review</Modal.Title>
+    </Modal.Header>
+    <Modal.Body style={mbody}>
+                <Form >
+                    <Form.Group   controlId="exampleForm.ControlTextarea1">
+                    <Form.Control autoFocus placeholder='Write....' style={mborder}  as="textarea" rows={2} onChange={(e)=>{setProduct({...product,product_info:e.target.value})}}/>
+                    </Form.Group>
+                </Form>
+    </Modal.Body>
+    <Modal.Footer style={mfooter}>
+            <Button  variant="secondary" onClick={handleClose}>
+                    Discard    
+                </Button>
+                <Button  variant="secondary" onClick={review}>
+                    Upload
+                </Button>            
+    </Modal.Footer>
+  </Modal></>
+  )
+}
+
+export default Reviewbutton

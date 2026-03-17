@@ -1,0 +1,87 @@
+import React from 'react'
+import { useState } from 'react';
+import Button from 'react-bootstrap/Button';
+import Modal from 'react-bootstrap/Modal';
+import { toast } from "react-toastify"
+
+function SizeMselection({}) {
+
+     const [paint,setPaint]=useState()
+
+    const header={"Authorization":`Token ${localStorage.getItem("token")}`}
+
+    const moveToBag=()=>{ 
+       
+          
+          toast.warning("Profile deleted")
+        
+    }
+
+     const istyle={
+          position:"relative",fontSize:"18px",color:paint===true?"white":"black",marginTop:"3px" ,bottom:"2px" ,right:"1px" 
+      } 
+  
+
+    const mtitle={
+        backgroundColor:"rgb(225, 220, 220)",
+        fontSize:"24px",
+        fontWeight:"bold",
+        color:"black"
+    }
+    const mfooter={
+        backgroundColor:"rgb(225, 220, 220)",
+        display:"flex",
+        justifyContent:"space-evenly",
+        
+    }
+
+    const exportbutton={
+        fontSize:"15px",
+        width:"103px",
+        padding:"0px",
+        marginBottom:"15px"
+    }
+    
+    const mbody={
+        backgroundColor:"rgb(225, 220, 220)"      
+    }
+
+    const [show, setShow] = useState(false);
+
+    const handleClose = () => setShow(false);
+    const handleShow = () => setShow(true);
+
+  return (
+    <> <Button style={exportbutton} variant=""  onClick={handleShow}>
+                                       < i style={istyle} className='bx  bxs-shopping-bag'></i>
+                               <span style={{fontSize:"13px",fontWeight:"500",marginTop:"1px",paddingLeft:"5px",color:paint===true?"white":"black"}}>MOVE TO BAG</span>
+
+    MOVE TO BAG
+  </Button>
+
+  <Modal show={show} onHide={handleClose} >
+    
+    <Modal.Header closeButton style={mtitle}>
+      <Modal.Title >Select A Size</Modal.Title>
+    </Modal.Header>
+
+    <Modal.Body style={mbody}>
+
+
+
+               
+    </Modal.Body>
+
+    <Modal.Footer style={mfooter}>
+            <Button  variant="secondary" onClick={handleClose}>
+                    No    
+                </Button>
+                <Button  variant="secondary" onClick={moveToBag}>
+                    Yes
+                </Button>            
+    </Modal.Footer>
+  </Modal></>
+  )
+}
+
+export default SizeMselection

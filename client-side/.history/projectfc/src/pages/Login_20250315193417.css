@@ -1,0 +1,9 @@
+
+.backgroundwrapper{
+    background-image:linear-gradient(0deg, rgba(156, 51, 68,1),rgba(156, 51, 68, 0.4)), url("images/signupbg.jpg");
+    background-size: cover;
+    background-repeat: no-repeat;
+    background-attachment: fixed;
+    overflow: hidden;
+    height: 100vh;
+}

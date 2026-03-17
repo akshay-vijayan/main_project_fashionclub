@@ -1,0 +1,179 @@
+import React from 'react'
+import Navvbar from './Navvbar.jsx'
+import { useState,useEffect } from 'react'
+import { Link,useLocation } from 'react-router-dom'
+import { getUserBItems } from '../services/fetchApi.js'
+
+function Bagaddress() {
+    const header={"Authorization":`Token ${localStorage.getItem("token")}`}
+    const [hover,setHover]=useState(false)
+    const location=useLocation()
+
+    const addess=location.state?.defaultAddress || {}
+    const upid=location.state?.userid || ""
+    console.log(addess)
+    console.log(upid)
+
+
+useEffect(()=>{
+    getUserBItems(header,upid).then((res)=>{
+        console.log(res.data)
+
+    }).catch((error))
+
+
+
+
+})
+
+
+
+  return (
+    <><Navvbar/>
+                <div style={{marginLeft:"19%",width:"42%",paddingRight:"1.3%"}}>
+
+                    <div style={{width:"100%",display:"flex",justifyContent:"space-between", padding:"2.5% 0px",marginBottom:"1.1%",borderRadius:"4px"}}>
+                        <div style={{fontSize:"14px"}}>
+                            <p style={{margin:"0px",fontSize:"16px",fontWeight:"700",marginTop:"4px"}}>Select Delivery Address</p>
+                        </div>
+                        <div>
+                        <button style={{backgroundColor:"transparent",color:"rgb(20,205,168)",fontSize:"11px",fontWeight:"700",width:"140px",padding:"7% ",border:"1px solid rgb(20,205,168)",borderRadius:"5px"}}>ADD NEW ADDRESS</button> 
+                        </div>
+                    </div>
+                 
+                    
+
+
+                    <div style={{width:"100%"}}>
+                    <p style={{fontSize:"11px",fontWeight:"700",margin:"2% 0px 5px 0px"}}>DEFAULT ADDRESS</p>              
+                    <div style={{width:"100%",backgroundColor:"rgba(251, 247, 247, 0.49)",border:"1px solid rgb(182, 184, 193)",boxShadow: "5px 5px 10px rgba(0, 0, 0, 0.2)"}}>
+                        <div style={{width:"100%",borderBottom:"1px solid rgb(182, 184, 193) ",padding:"9px 0px 20px 9px",fontSize:"14px"}}>
+                            <p style={{fontWeight:"500",fontSize:"14px",marginBottom:"2px"}}>Akshay.v</p>
+                            <p style={{margin:"0px"}}>Pranavam, Vattakkandy, P.O. Olavanna, Calicut-19</p>
+                            <p style={{margin:"0px"}}>Nagathumpadam</p>
+                            <p style={{margin:"0px"}}>Kozhikode</p>
+                            <p style={{margin:"0px"}}>Kerala</p>
+                            <p style={{margin:"0px"}}>Mobile:7356544402</p>
+                        </div>
+                        <div style={{width:"100%",display:"flex",justifyContent:"space-around",padding:"1% 0px"}}>
+                            <div style={{padding:"0% 1%",width:"50%",display:"flex",justifyContent:"center",borderRight:"1px solid rgb(182, 184, 193)"}}> <button style={{border:"none",backgroundColor:"transparent",fontWeight:"500"}}>Edit</button></div>
+                            <div style={{width:"50%",padding:"0% 1%",display:"flex",justifyContent:"center"}}><button style={{border:"none",backgroundColor:"transparent",fontWeight:"500"}}>Remove</button></div>
+                        </div>
+                    </div>
+                  </div>
+
+
+
+
+
+
+
+
+
+
+
+{/* ccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccc */}
+
+
+                    <div style={{display:"flex", justifyContent:"space-between",padding:"2.5% 0px",margin:"5.1% 0px",border:"1px dashed rgb(88, 101, 99) "}}>
+                        <div>
+                        <button style={{backgroundColor:"transparent",color:"rgb(20,205,168)",fontSize:"14px",fontWeight:"700",width:"160px",padding:"7% ",border:"none",borderRadius:"5px"}}>+ Add New Address</button> 
+                        </div>
+                    </div>
+                    <div style={{backgroundColor:"transparent",height:"1px",border:"none"}}></div>
+                </div>
+
+
+
+
+
+            <div style={{width:"350px",position:"absolute",right:"246px",height:"77%",top:"75px",paddingTop:"1.6%",paddingLeft:"1%",borderLeft:"1px solid rgb(88, 101, 99) "}}>
+
+                    <p style={{fontSize:"11px",fontWeight:"700",color:"rgb(88, 101, 99)",marginBottom:"15px"}}>DELIVERY ESTIMATES</p>
+             
+
+
+                <div style={{marginTop:"4%",paddingBottom:"4%",display:"flex",gap:"10px"}}>
+                  <div style={{width:"40px",height:"60px",border:"1px solid rgb(182, 184, 193)"}}>
+                  <img src={null} alt="img" />
+                  </div>
+                  <p style={{fontSize:"14px",marginTop:"18px"}}>Estimated Delivery by <span style={{fontWeight:"500",fontSize:"14px"}}>30 may 2025</span></p>
+                </div>
+
+
+                <div style={{borderBottom:"1px solid rgb(182, 184, 193)",paddingBottom:"1%"}}>
+                    <p style={{fontSize:"11px",fontWeight:"700",color:"rgb(88, 101, 99)",margin:"20px 0px"}}>PRICE DETAILS</p>
+                   
+                    <div style={{display:"flex",justifyContent:'space-between'}}>
+                        <p style={{fontSize:"14px",lineHeight:"1.2"}}>Total MRP</p>
+                        <span> 1599 Rs</span>
+                    </div>
+
+                    <div  style={{display:"flex",justifyContent:'space-between'}}>
+                        <p style={{fontSize:"14px",lineHeight:"1.2"}}>Discount on MRP</p>
+                        <span>-528 Rs</span>
+                    </div>
+
+                    <div  style={{display:"flex",justifyContent:'space-between'}}>
+                        <p style={{fontSize:"14px",lineHeight:"1.2"}}>Coupon Discount</p>
+                        <span>Apply Coupon</span>
+                    </div>
+
+                    <div style={{display:"flex",justifyContent:'space-between'}}>
+                        <div style={{display:"flex" ,gap:"3%",width:"75%"}} >                  
+                             <p style={{marginTop:"4px",fontSize:"14px",lineHeight:"1.2"}}>Platform Fee</p><span>Know More</span>
+                        </div>
+                        <span>20 Rs</span>
+                    </div>
+
+                    <div  style={{display:"flex",justifyContent:'space-between'}}>
+                        <div style={{display:"flex" ,gap:"3%",width:"75%"}} >
+                            <p style={{marginTop:"4px",fontSize:"14px",lineHeight:"1.2"}}>Shipping Fee</p><span>Know More</span>
+                        </div>
+                        <span>FREE</span>
+                    </div>
+                   
+                </div>
+
+             <div  style={{display:"flex",justifyContent:'space-between',margin:"10px 0px 10px 0px"}}>
+                        <p style={{fontSize:"14px",fontWeight:"500",color:"rgb(23, 24, 24)",marginBottom:"0px"}}>Total Amount</p>
+                        <span>1091 Rs</span>
+                    </div>
+                    <Link to="/bagpayment" style={{textDecoration:"none",margin:"0px",padding:"0px"}}> 
+                      <div style={{width:"100%",padding:"2%",color:hover?"rgb(52, 175, 109)":"white",backgroundColor:hover?"white":"rgb(52, 175, 109)",textAlign:"center",borderRadius:"3px",fontWeight:"500",border:"1px solid rgb(52, 175, 109)"}} onMouseEnter={()=>{setHover(true)}} onMouseLeave={()=>{setHover(false)}}>CONTINUE</div>
+                      </Link> 
+
+
+
+
+
+
+
+
+
+
+
+            </div>
+
+
+
+
+
+    
+    
+    
+    
+    
+    
+    
+    
+    
+    
+    
+    
+    </>
+
+  )
+}
+
+export default Bagaddress

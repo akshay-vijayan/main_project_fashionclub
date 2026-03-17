@@ -1,0 +1,17 @@
+from django.urls import path 
+from .views import pr
+from rest_framework.routers import DefaultRouter
+
+
+
+router=DefaultRouter()
+router.register("product",)
+
+
+urlpatterns=[
+
+
+
+
+
+]
