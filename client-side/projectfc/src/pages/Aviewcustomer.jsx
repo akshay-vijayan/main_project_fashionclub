@@ -1,18 +1,23 @@
-import React from 'react'
+import React, { useContext } from 'react'
 import { useState } from 'react';
 import Button from 'react-bootstrap/Button';
 import Form from 'react-bootstrap/Form';
 import Modal from 'react-bootstrap/Modal';
 import { deleteUserRegister } from '../services/fetchApi';
 import { toast } from 'react-toastify';
+import UserContext from '../contextApi/UserContext';
+import { customerContext } from '../contextApi/UserContext';
 
 
 function Aviewcustomer({uid}) {
+
+  const {setCustomerConState}=useContext(customerContext)
 
 const removeuser=()=>{
 
   deleteUserRegister(uid).then((res)=>{
       console.log(res.data)
+      setCustomerConState(res)
       toast.success("User Deleted")
       handleClose()
 

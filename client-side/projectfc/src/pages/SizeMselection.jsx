@@ -1,14 +1,16 @@
 import React from 'react'
-import { useState,useEffect } from 'react';
+import { useState,useEffect,useContext } from 'react';
 import Button from 'react-bootstrap/Button';
 import Modal from 'react-bootstrap/Modal';
 import { toast } from "react-toastify"
 import { getOneProduct,addBagItem,removewproduct } from '../services/fetchApi';
 import { useNavigate } from 'react-router-dom';
+import { bagContext } from '../contextApi/UserContext';
 
 function SizeMselection({mid}) {
     const header={"Authorization":`Token ${localStorage.getItem("token")}`}
     const [product,setProduct]=useState({})
+    const {setBagConState}=useContext(bagContext)
 
     useEffect(()=>{
         getOneProduct(header,mid).then((res)=>{
@@ -46,6 +48,7 @@ function SizeMselection({mid}) {
                 
                 removewproduct(header,product.id).then((res)=>{
                         console.log(res.data)
+                        setBagConState(res)
                     toast.success("Moved To Bag")                
                     }).catch((error)=>{
                         console.log(error.response?.data)

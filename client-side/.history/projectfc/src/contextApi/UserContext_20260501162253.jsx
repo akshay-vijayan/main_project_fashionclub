@@ -1,0 +1,44 @@
+import React, { useEffect } from 'react'
+import { useState,createContext } from 'react'
+
+
+export const loggedUserContext=createContext()
+export const productContext=createContext()
+
+function UserContext({children}) {
+
+    const [loggeduser,setLoggedUser]=useState({user_id:null,username:null,is_admin:null})
+    const [productConState,setProductConState]=useState()
+
+
+    useEffect(()=>{
+
+        const user = localStorage.getItem("username")
+        const id = localStorage.getItem("user_id")
+        const admin = localStorage.getItem("is_admin")
+
+        if(user && id && admin)
+        {
+          setLoggedUser({user_id:id,username:user,is_admin:admin})
+
+        }
+
+
+
+    },[])
+
+
+
+
+  return (
+    <div>
+        <loggedUserContext.Provider value={{loggeduser,setLoggedUser}} >
+          <produc
+            {children}
+        </loggedUserContext.Provider>
+    </div>
+
+  )
+}
+
+export default UserContext

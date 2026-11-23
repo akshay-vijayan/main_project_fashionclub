@@ -24,6 +24,7 @@ class UserAddressSerializer(serializers.ModelSerializer):
         return UserAddress.objects.create(puser=userprofile,**validated_data)
     
 class UserProfileSerializer(serializers.ModelSerializer):
+    cOrderCount=serializers.IntegerField(read_only=True)
     useraddress=UserAddressSerializer(many=True,read_only=True)
     wish=ProductSerializer(many=True,read_only=True)
     class Meta:

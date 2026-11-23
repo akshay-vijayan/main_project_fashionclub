@@ -1,15 +1,21 @@
 import React from 'react'
 import styles4 from "./Aorder.module.css"
-import { Link } from 'react-router-dom'
-import { getProfileCount,getProductsCount,getProfileslist,orderList,packageDelivery } from '../services/fetchApi'
-import { useEffect,useState } from 'react'
+import { Link,useNavigate } from 'react-router-dom'
+import { getProfileCount,getProductsCount,getProfileslist,orderList,packageDelivery,getOrderCount} from '../services/fetchApi'
+import { useEffect,useState,useContext } from 'react'
 import { toast } from 'react-toastify'
+import { orderContext } from '../contextApi/UserContext'
 
 function Aorder() {
+
+  const nav=useNavigate()
+  const {setOrderConState}=useContext(orderContext)
+  const {orderConState}=useContext(orderContext)
 
   const header={"Authorization":`Token ${localStorage.getItem("token")}`}
   const [productcount,setProductCount]=useState()
   const [userprofilecount,setUPCount]=useState()
+  const [cOrderCount,setCOrderCount]=useState()
   const [orders,setOrders]=useState()
   useEffect(()=>{
     getProfileslist(header).then((res)=>{
@@ -33,24 +39,37 @@ function Aorder() {
         console.log(error.response?.data)
       })
 
+      getOrderCount(header).then((res)=>{
+        setCOrderCount(res.data)
+      }).catch((error)=>{
+        console.log(error.response?.data)
+      })
+
+
+
+
+
       orderList(header).then((res)=>{
         console.log(res.data)
         setOrders(res.data)
 
       })
     
-    },[])
+    },[orderConState])
 
 
     const delivery=(id)=>{
         // console.log(typeof(id))
         packageDelivery(header,id).then((res)=>{
             console.log(res.data)
-            setDStatus(res.data)
+          
+            setOrderConState(res)
+
             toast.success("Package Delivered")
             
-
-        }).catch((error)=>{
+            
+          }).catch((error)=>{
+          toast.warning("Package Delivered")
             console.log(error.response?.data)
         })
 
@@ -58,14 +77,11 @@ function Aorder() {
     }
 
 
-
-
-
-
-
-
-
-
+     const logOut=()=>{
+           localStorage.removeItem("token")
+            toast.success("You are logged out")
+            nav("/")
+            }
 
 console.log(orders)
 
@@ -101,14 +117,18 @@ console.log(orders)
                       <span className={styles4["nav-item"]}>Setting</span>
                     </a></li>
             
-                    <li><a href="#" className={styles4.logout}>
-                      <i className={`fas bx bxs-log-out ${styles4.fas}`}></i>
-                      <span className={styles4["nav-item"]}>Log out</span>
-                    </a></li>
+                  <li>
+                    <div className={styles4.logout} onClick={logOut}>
+                                       <button type='button' style={{width:"240px",backgroundColor:"transparent",textAlign:"left",color:" rgb(85, 83, 83)",paddingLeft:"4%",paddingBottom:"4%"}}>
+                                       <i className={`fas bx bxs-log-out ${styles4.fas}`}></i>
+                                       <span className={styles4["nav-item"]}>Log out</span>
+                                       </button>
+                      </div>
+                    </li>
+
                   </ul>
                 </nav>
-            
-            
+       
                 <section className={styles4.main}>
                   <div className={styles4["main-top"]}>
                     <h1>Detail Information</h1>
@@ -129,7 +149,7 @@ console.log(orders)
   
                       <h4>Orders</h4>
                       <p>count</p>
-                     <h4 className={styles4.count}>Count</h4>                                   
+                     <h4 className={styles4.count}>{cOrderCount}</h4>                                   
                     </div>
                    
                   </div>
@@ -141,7 +161,7 @@ console.log(orders)
                       <table className={styles4["table1"]}>
                         <thead>
                           <tr>
-                            <th>Order ID</th>
+                            <th style={{}}>Order ID</th>
                             <th>Order Date</th>
 
                             <th>User</th>
@@ -151,7 +171,7 @@ console.log(orders)
                             <th>Payment</th>
                             <th>Total Amount</th>                          
                             <th>Status</th>
-                            <th>Operations</th>
+                            <th style={{}}>Operations</th>
                             <th></th>
                           </tr>
                         </thead>
@@ -171,7 +191,7 @@ console.log(orders)
                                             res?.items?.length>0?
                                             res?.items?.map((itm)=>(
                                                 <div key={itm.id} style={{display:"flex",marginBottom:"3px"}} >
-                                                    <div style={{ width:"45px",height:"45px",marginRight:"-2%",}}>
+                                                    <div style={{ width:"50px",height:"60px",marginRight:"-2%",}}>
                                                       
                                                        <img src={itm?.bproduct?.image?itm.bproduct.image:null} alt="" width="100%" height="100%" />                 
                                                         </div> 
@@ -180,9 +200,7 @@ console.log(orders)
                                                                 
                                                                 <p style={{fontSize:"12px",marginBottom:"0px",padding:"0px"}}>Count:{itm.count}</p>
 
-
                                                         </div>
-
                                             
                                                 </div>
 
@@ -193,7 +211,7 @@ console.log(orders)
                                     <td>{res.payment_method}</td>
                                     <td>{res.total_amount}</td>
                                     <td style={{color:res.status==="Delivered"?"red":""}}>{res.status}</td>
-                                    <td><button style={{}} onClick={()=>{delivery(res.id)}}>Delivered</button></td>
+                                    <td style={{}}><button style={{}} onClick={()=>{delivery(res.id)}}>Delivered</button></td>
                                     </tr>
 
 

@@ -1,15 +1,18 @@
 import React from 'react'
 import Navvbar from './Navvbar'
-import { useState,useEffect } from 'react'
+import { useState,useEffect,useContext } from 'react'
 import { Link ,useNavigate} from 'react-router-dom'
 import { onedeleteBagItem,wishedProducts,deleteAllBagItem } from '../services/fetchApi'
 import { toast } from 'react-toastify'
 import BPcount from './BPcount'
 import BagAddressModal from './BagAddressModal'
 import { getUserBItems,getUserDefaultAddress} from '../services/fetchApi'
+import { bagContext } from '../contextApi/UserContext'
 
 
 function Bag() {
+    const {setBagConState}=useContext(bagContext)
+    const {bagConState}=useContext(bagContext)
     const header={"Authorization":`Token ${localStorage.getItem("token")}`}
     const upid=localStorage.getItem("upid")
     const [bProduct,setBProduct]=useState([])
@@ -45,7 +48,7 @@ function Bag() {
             console.log(error.response?.data)
         })
 
-    },[])
+    },[bagConState])
 
     // console.log(uDefaultAddress)
     console.log(bProduct)
@@ -54,6 +57,7 @@ function Bag() {
     const closing=(id)=>{
             onedeleteBagItem(header,id).then((res)=>{
                 console.log(res.data)
+                setBagConState(res)
                 toast.success("Removed")
             }).catch((error)=>{
                 console.log(error.response?.data)
@@ -68,6 +72,7 @@ function Bag() {
 
          onedeleteBagItem(header,r).then((res)=>{
                 console.log(res.data)
+                setBagConState(res)
             }).catch((error)=>{
                 console.log(error.response?.data)
             })
@@ -75,6 +80,7 @@ function Bag() {
 
     const allclose=()=>{
         deleteAllBagItem(header).then((res)=>{
+            setBagConState(res)
             toast.success("deleted all")
         }).catch((error)=>{
             console.log(error.response?.data)
@@ -189,7 +195,7 @@ function Bag() {
 
                             ))
                             :
-                            <h4>No Items</h4>
+                            <h4 style={{marginBottom:"33%"}}>No Items</h4>
                         }
 
                             {/* aaaaaaaaaaa */}

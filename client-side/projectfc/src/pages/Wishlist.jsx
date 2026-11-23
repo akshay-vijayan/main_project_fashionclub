@@ -1,16 +1,19 @@
 import React from 'react'
 import Navvbar from './Navvbar'
-import { useState,useEffect } from 'react';
+import { useState,useEffect,useContext } from 'react';
 import { Link,useNavigate} from 'react-router-dom';
 import { getLoggedUserProfile,removewproduct } from '../services/fetchApi';
 import { toast } from 'react-toastify';
 import SizeMselection from './SizeMselection';
+import { bagContext } from '../contextApi/UserContext';
 
 function Wishlist() {
     const [hovered, setHovered] = useState(true);
     const [loggeduser, setLoggedUser] = useState({});
     const [scale,setScale]=useState()
     const nav=useNavigate()
+    const {setBagConState}=useContext(bagContext)
+    const {bagConState}=useContext(bagContext)
     
 
     const header={"Authorization":`Token ${localStorage.getItem("token")}`}
@@ -20,17 +23,18 @@ function Wishlist() {
     useEffect(()=>{
 
       getLoggedUserProfile(header,uid).then((res)=>{
-                // console.log(res.data)
+                console.log(res.data)
                 setLoggedUser(res.data)
 
       }).catch((error)=>{
         console.log(error.response?.data)
       })
-    },[])
+    },[bagConState])
 
     const closing=(pid)=>{
       removewproduct(header,pid).then((res)=>{
         console.log(res.data)
+        setBagConState(res)
         toast.success("product removed")
 
       }).catch((error)=>{
@@ -58,7 +62,7 @@ function Wishlist() {
                       <span style={{fontSize:"30px",color:"rgba(22, 21, 21, 0.77)",position:"absolute",zIndex:"100",left:"2px",top:"-4px"}} onClick={()=>{closing(res.id)}}><i className='bx  bx-x' ></i> </span>
                      <Link to={`/detailedproduct/${res.id}`} style={{textDecoration:"none",margin:"0px",padding:"0px"}}> 
                       <div style={{width:"100%",height:"280px",border:"",backgroundColor:"rgba(196, 147, 147, 0.4)"}}>
-                       <img src="/images/productimage2.png" alt="image" width="99%" height="99%" style={{transform:scale===res.id?"scale(1.1)":"scale(1)",transition:"transform 0.8s ease-out"}}  onMouseEnter={()=>{setScale(res.id)}} onMouseLeave={()=>{setScale()}} />
+                       <img src={`http://127.0.0.1:8000/${res.image}`} alt="image" width="99%" height="99%" style={{transform:scale===res.id?"scale(1.1)":"scale(1)",transition:"transform 0.8s ease-out"}}  onMouseEnter={()=>{setScale(res.id)}} onMouseLeave={()=>{setScale()}} />
                      </div>
                     </Link>       
                      <div style={{padding:"8px 10px "}}>
@@ -86,17 +90,9 @@ function Wishlist() {
                    </div>
             ))
             :
-            <h3>No Data</h3>
+            <h3></h3>
           }
             
-
-
-
-
-            
-            
-
-
 
           </div>
         </div>

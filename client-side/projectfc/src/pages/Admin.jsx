@@ -6,18 +6,23 @@ import Aupdateproduct from './Aupdateproduct'
 import AadditionalImg from './AadditionalImg'
 import { Link } from 'react-router-dom'
 import Asimiliarproducts from './Asimiliarproducts'
-import { getProduct,getProductsCount,getProfileCount,deleteproduct } from '../services/fetchApi'
-import { useEffect,useState } from 'react'
+import { getProduct,getProductsCount,getProfileCount,getOrderCount,deleteproduct } from '../services/fetchApi'
+import { useEffect,useState,useContext } from 'react'
 import { toast } from 'react-toastify'
 import { useNavigate } from 'react-router-dom'
+import { productContext } from '../contextApi/UserContext'
 
 function Admin() {
   const nav=useNavigate()
   const header={"Authorization":`Token ${localStorage.getItem("token")}`}
 
+  const {setProductConState}=useContext(productContext)
+  const {productConState}=useContext(productContext)
+
     const [gproduct,setGProduct]=useState([])
     const [productcount,setProductCount]=useState()
     const [profilecount,setProfileCount]=useState()
+    const [cOrderCount,setCOrderCount]=useState()
     // console.log(gproduct)
         useEffect(()=>{
           getProduct(header).then((res)=>{
@@ -41,13 +46,21 @@ function Admin() {
             console.log(error.response?.data)
           })
 
-        },[])
+          getOrderCount(header).then((res)=>{
+            // console.log(res.data)
+            setCOrderCount(res.data)
+          }).catch((error)=>{
+            console.log(error.response?.data)
+          })
+
+        },[productConState])
 
 
         const deleting=(pid)=>{
 
           deleteproduct(header,pid).then((res)=>{
                 console.log(res.data)
+                setProductConState(res)
                 toast.success("product deleted")
 
           }).catch((error)=>{
@@ -124,7 +137,7 @@ function Admin() {
   
                       <h4>Orders</h4>
                       <p>count</p>
-                     <h4 className={styles2.count}>Count</h4>                                   
+                     <h4 className={styles2.count}>{cOrderCount}</h4>                                   
                     </div>
                    
                   </div>
@@ -159,10 +172,10 @@ function Admin() {
                               <td>{res.date}</td>
                               <td>{res.price}</td>
                               <td>{res.discount}%</td>
-                              <td><div style={{width:"40px",height:"40px"}}> <img src={res.image} alt="" width="100%" height="100%" /></div></td>
+                              <td><div style={{width:"50px",height:"60px"}}> <img src={res.image} alt="" width="100%" height="100%" /></div></td>
                               <td><AadditionalImg pid={res.id}/></td>
                               <td><Asimiliarproducts pid={res.id}/></td>                   
-                              <td><Viewproduct pid={res.id}/><Aupdateproduct pid={res.id}/><span style={{marginLeft:"9%",color:"grey",position:"relative",top:"4px"}} onClick={()=>{deleting(res.id)}}><i style={{fontSize:"20px"}} className='bx  bxs-trash-alt'></i> </span> </td>
+                              <td style={{display:"flex",flexWrap:"nowrap",paddingTop:"9%"}}><Viewproduct pid={res.id}/><Aupdateproduct pid={res.id}/><span style={{marginLeft:"8.5%",color:"grey",position:"relative",top:"10px"}} onClick={()=>{deleting(res.id)}}><i style={{fontSize:"20px"}} className='bx  bxs-trash-alt'></i> </span> </td>
                             </tr>
                               ))
                             : 

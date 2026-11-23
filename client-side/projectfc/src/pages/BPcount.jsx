@@ -1,19 +1,21 @@
 import React from 'react'
-import { useState,useEffect } from 'react';
+import { useState,useEffect,useContext } from 'react';
 import Button from 'react-bootstrap/Button';
 import Modal from 'react-bootstrap/Modal';
 import { toast } from "react-toastify"
 import { getOneBagItem,putBagItem } from '../services/fetchApi';
+import { bagContext } from '../contextApi/UserContext';
 
 
 function BPcount({m}) {
     const header={"Authorization":`Token ${localStorage.getItem("token")}`}
+    const {setBagConState}=useContext(bagContext)
     const [bitem,setBItem]=useState({})
     // console.log(m)
 
     useEffect(()=>{
         getOneBagItem(header,m).then((res)=>{
-            // console.log(res.data)
+            console.log(res.data)
             setBItem(res.data)
         }).catch((error)=>{
             console.log(error.response?.data)
@@ -23,6 +25,7 @@ function BPcount({m}) {
     const save=()=>{
         putBagItem(header,bitem.id,bitem).then((res)=>{
             // console.log(res.data)
+            setBagConState(res)
             toast.success("saved")
             handleClose()
         }).catch((error)=>{
@@ -39,13 +42,13 @@ function BPcount({m}) {
             setsel(option1)
             const c= Number(value)
             const damt=(bitem.fproduct.price)*(bitem.fproduct.discount/100)
-            const tamt=(bitem.fproduct.price-damt)*c
-            const tdamt=damt*c
+            const tamt=parseInt((bitem.fproduct.price-damt)*c)
+            const tdamt=parseInt(damt*c)
     
             setBItem({...bitem,count:c,damount:tdamt,total_amount:tamt})   
         }
             
-        // console.log(bitem)
+        console.log(bitem)
     
     const mtitle={
         backgroundColor:"rgb(225, 220, 220)",

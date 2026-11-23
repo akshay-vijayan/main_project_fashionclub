@@ -145,7 +145,7 @@ console.log(userAddress)
                 </div>
                 ))
                 :
-                <h3>No Data</h3>
+                <h3 style={{marginBottom:"25%"}}> </h3>
             }
                 <div style={{borderBottom:"1px solid rgb(182, 184, 193)",paddingBottom:"1%"}}>
                     <p style={{fontSize:"11px",fontWeight:"700",color:"rgb(88, 101, 99)",margin:"20px 0px"}}>PRICE DETAILS</p>                   

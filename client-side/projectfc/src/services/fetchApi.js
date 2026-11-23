@@ -91,6 +91,16 @@ export const getProductsCount=(header)=>{
 export const getProfileCount=(header)=>{
     return commonApi("GET",`http://127.0.0.1:8000/userprofile/profilecount/`,header,"")
 }
+export const getOrderCount=(header)=>{
+    return commonApi("GET",`http://127.0.0.1:8000/customerorder/orderCount/`,header,"")
+}
+
+
+
+
+
+
+
 export const getProfileslist=(header)=>{
     return commonApi("GET",`http://127.0.0.1:8000/userprofile/`,header,"")
 }
@@ -181,8 +191,10 @@ export const copyingBag=(header,id)=>{
     return commonApi("POST",`http://127.0.0.1:8000/bagorder/${id}/rowCreation/`,header,"")
 }
 
-export const clearBagItems=(header)=>{
-    return commonApi("DELETE",`http://127.0.0.1:8000/bag/allitems/`,header,"")
+
+
+export const clearBagItems=(header,id)=>{
+    return commonApi("DELETE",`http://127.0.0.1:8000/bag/${id}/allitems/`,header,"")
 }
 
 export const userOrders=(header,id)=>{

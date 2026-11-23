@@ -79,14 +79,16 @@ function Bagpayment() {
 
 
         }).then(()=>{
-            copyingBag(header,userProfileId)
+           return copyingBag(header,userProfileId)
 
         }).then(()=>{
-            clearBagItems(header)
+           return clearBagItems(header,userProfileId)
+
+        }).then(()=>{
             toast.success("completed successfully")
             nav("/home")
 
-        }).catch((error)=>{
+           }).catch((error)=>{
             console.error("error in placing order",error)
         })
 

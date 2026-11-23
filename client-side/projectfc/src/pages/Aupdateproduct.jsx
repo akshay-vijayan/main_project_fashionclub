@@ -1,15 +1,17 @@
 import React from 'react'
-import { useState,useEffect } from 'react';
+import { useState,useEffect,useContext } from 'react';
 import Button from 'react-bootstrap/Button';
 import Form from 'react-bootstrap/Form';
 import Modal from 'react-bootstrap/Modal';
 import { toast } from "react-toastify"
 import { putProduct,getOneProduct } from '../services/fetchApi';
+import { productContext } from '../contextApi/UserContext';
 
 function Aupdateproduct({pid}) {
   const header={"Authorization":`Token ${localStorage.getItem("token")}`,"Content-Type":"multi-part/form_data"}
   const [product ,setProduct]=useState({productname:"",brand:"",color:"",material:"",fit:"",collar:"", sleeves:"",occassion:"",discount:"",price:"",image:"",productinfo:""})
 
+  const {setProductConState}=useContext(productContext)
     useEffect(()=>{
       
       getOneProduct(header,pid).then((res)=>{
@@ -51,6 +53,7 @@ function Aupdateproduct({pid}) {
             
             putProduct(header,pid,form).then((res)=>{
               // console.log(res.data)
+              setProductConState(res)
               toast.warning("Product added")
               handleClose()
     
@@ -111,7 +114,7 @@ function Aupdateproduct({pid}) {
         const handleShow = () => setShow(true);
   return (
     <>
-       <Button variant="primary" className="p-2" style={{marginLeft:"35px"}}  onClick={handleShow}>
+       <Button variant="primary" className="p-2" style={{marginLeft:"15px"}}  onClick={handleShow}>
     Update 
   </Button>
 

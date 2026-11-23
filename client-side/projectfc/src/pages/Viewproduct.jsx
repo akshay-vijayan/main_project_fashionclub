@@ -1,15 +1,17 @@
 import React from 'react'
-import { useState,useEffect } from 'react';
+import { useState,useEffect,useContext } from 'react';
 import Button from 'react-bootstrap/Button';
 import Form from 'react-bootstrap/Form';
 import Modal from 'react-bootstrap/Modal';
 import { getOneProduct } from '../services/fetchApi';
+import { productContext } from '../contextApi/UserContext';
 
 
 
 function Viewproduct({pid}) {
     const [product,setProduct]=useState({})
     const header={"Authorization":`Token ${localStorage.getItem("token")}`}
+    const {productConState}=useContext(productContext)
     useEffect(()=>{
       getOneProduct(header,pid).then((res)=>{
           console.log(res.data)
@@ -18,7 +20,7 @@ function Viewproduct({pid}) {
         }).catch((error)=>{
           console.log(error.response?.data)
         }) 
-      },[])
+      },[productConState])
           // console.log(pid)
       
       // console.log(product)
@@ -115,7 +117,7 @@ function Viewproduct({pid}) {
   <Modal  show={show} onHide={handleClose} >
     
     <Modal.Header closeButton style={mtitle}>
-      <Modal.Title >Customer Details</Modal.Title>
+      <Modal.Title >Product Details</Modal.Title>
     </Modal.Header>
     <Modal.Body style={mbody}>
                 <Form >
@@ -131,15 +133,15 @@ function Viewproduct({pid}) {
                      <tr style={{...tstyle,...(hover===5?trhstyle:{})}} onMouseEnter={()=>{setHover(5)}} onMouseLeave={()=>{setHover(null)}} ><td style={tdpad} >Fit</td><td style={tdpad} ><span>:</span></td><td style={tdpad}>{product.fit}</td></tr>
                      <tr style={{...tstyle1,...(hover===6?trhstyle:{})}} onMouseEnter={()=>{setHover(6)}} onMouseLeave={()=>{setHover(null)}} ><td style={tdpad} >Collar</td><td style={tdpad} ><span>:</span></td><td style={tdpad}>{product.collar}</td></tr>
                      <tr style={{...tstyle,...(hover===7?trhstyle:{})}} onMouseEnter={()=>{setHover(7)}} onMouseLeave={()=>{setHover(null)}} ><td style={tdpad} >Sleeves</td><td style={tdpad} ><span>:</span></td><td style={tdpad}>{product.sleeves}</td></tr>
-                     <tr style={{...tstyle1,...(hover===8?trhstyle:{})}} onMouseEnter={()=>{setHover(8)}} onMouseLeave={()=>{setHover(null)}} ><td style={tdpad}  >Occassion</td><td style={tdpad} ><span>:</span></td><td style={tdpad}>{product.occassion}</td></tr>
+                     <tr style={{...tstyle1,...(hover===8?trhstyle:{})}} onMouseEnter={()=>{setHover(8)}} onMouseLeave={()=>{setHover(null)}} ><td style={tdpad}  >Occassion</td><td style={tdpad} ><span>:</span></td><td style={tdpad}>nil</td></tr>
                      <tr style={{...tstyle,...(hover===9?trhstyle:{})}} onMouseEnter={()=>{setHover(9)}} onMouseLeave={()=>{setHover(null)}} ><td style={tdpad}  >Color</td><td style={tdpad} ><span>:</span></td><td style={tdpad}>{product.color}</td></tr>
                      <tr style={{...tstyle1,...(hover===10?trhstyle:{})}} onMouseEnter={()=>{setHover(10)}} onMouseLeave={()=>{setHover(null)}} ><td style={tdpad}  >Discount</td><td style={tdpad} ><span>:</span></td><td style={tdpad}>{product.discount}</td></tr>
                      <tr style={{...tstyle,...(hover===11?trhstyle:{})}} onMouseEnter={()=>{setHover(11)}} onMouseLeave={()=>{setHover(null)}} ><td style={tdpad} > Price</td><td style={tdpad} ><span>:</span></td><td style={tdpad}>{product.price}</td></tr>                    
-                     <tr style={{...tstyle1,...(hover===12?trhstyle:{})}} onMouseEnter={()=>{setHover(12)}} onMouseLeave={()=>{setHover(null)}} ><td style={tdpad}  >Product_Info</td><td style={tdpad} ><span>:</span></td><td style={tdpad}><span>{product.productinfo}</span></td></tr>                    
+                     <tr style={{...tstyle1,...(hover===12?trhstyle:{})}} onMouseEnter={()=>{setHover(12)}} onMouseLeave={()=>{setHover(null)}} ><td style={tdpad}  >Product_Info</td><td style={tdpad} ><span>:</span></td><td style={tdpad}>{product.productinfo?<span>{product.productinfo}</span>:"nil"}</td></tr>                    
                      </tbody>
                      </table>
                     </div>
-                    <div style={{marginLeft:"15px",marginTop:"27px",width:"300px",height:"200px"}}>
+                    <div style={{marginLeft:"15px",marginTop:"27px",width:"300px",height:"250px"}}>
                     <img src={product.image} alt="images" width="100%" height="100%" objectfit="cover" />
                     </div>
                    

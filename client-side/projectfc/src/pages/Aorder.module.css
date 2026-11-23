@@ -24,7 +24,7 @@
   transition: 1s;
 }
 .admin-nav:hover{
-  width: 280px;
+  width: 260px;
   transition: 1s;
 }
 .admin.logo{
@@ -239,11 +239,11 @@ table thead tr{
   font-weight: bold;
 }
 .table1 th{
-  padding: 12px 15px;
+  padding: 12px 0px;
 }
 .table1 td{
   text-align: center;
-  padding: 12px 15px;
+  padding: 12px 25px;
 }
 .table1 tbody tr{
   border-bottom: 1px solid #ddd;

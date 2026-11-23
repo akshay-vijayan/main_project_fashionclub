@@ -163,7 +163,7 @@ function Detailedproduct() {
                     product?.similarproduct?.length>0?
                     product?.similarproduct?.map((res)=>(
                     <Link key={res.id}  to={`/detailedproduct/${res.id}`}>
-                        <div style={{width:"62px",height:"70px",border:"1px solid rgb(182, 184, 193)",margin:"0px"}}>
+                        <div style={{width:"60px",height:"80px",border:"1px solid rgb(182, 184, 193)",margin:"0px"}}>
                     <img src={res?.image} alt="image" width="100%" height="100%" />
                     </div>
                     </Link>
@@ -309,7 +309,8 @@ function Detailedproduct() {
             <p style={{fontSize:"14px",fontWeight:"500",padding:"2% 0px 0px 0px",marginBottom:"0px"}}>Customer Reviews</p>
             {/* ############################## */}
 
-            {   product?.reviewlist?.length>0?
+            {   
+            product?.reviewlist?.length>0?
                 product.reviewlist.map((res)=>(
 
 

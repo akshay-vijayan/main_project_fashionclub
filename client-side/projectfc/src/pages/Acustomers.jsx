@@ -1,17 +1,23 @@
 import React from 'react'
 import styles3 from "./Acustomers.module.css"
 import Aviewcustomer from './Aviewcustomer'
-import { Link } from 'react-router-dom'
-import { getProfileCount,getProductsCount,getProfileslist } from '../services/fetchApi'
-import { useEffect,useState } from 'react'
+import { Link,useNavigate } from 'react-router-dom'
+import { getProfileCount,getProductsCount,getProfileslist,getOrderCount } from '../services/fetchApi'
+import { useEffect,useState,useContext} from 'react'
+import { toast } from 'react-toastify'
+import { customerContext } from '../contextApi/UserContext'
 
 function Acustomers() {
+
+  const nav=useNavigate()
+  const {customerConState}=useContext(customerContext)
 
   const header={"Authorization":`Token ${localStorage.getItem("token")}`}
   // console.log(tok)
   const [profiles,setProfiles]=useState([])
   const [productcount,setProductCount]=useState()
   const [userprofilecount,setUPCount]=useState()
+  const [cOrderCount,setCOrderCount]=useState()
 // console.log(userprofilecount,productcount)
   useEffect(()=>{
     getProfileslist(header).then((res)=>{
@@ -35,12 +41,23 @@ function Acustomers() {
         console.log(error.response?.data)
       })
 
-      
-      
-      
-      
-    },[])
+
+      getOrderCount(header).then((res)=>{
+        setCOrderCount(res.data)
+      }).catch((error)=>{
+        console.log(error.response?.data)
+      })
+
+
+    },[customerConState])
     console.log(profiles)
+
+
+     const logOut=()=>{
+               localStorage.removeItem("token")
+                toast.success("You are logged out")
+                nav("/")
+                }
 
 
   return (
@@ -75,10 +92,14 @@ function Acustomers() {
                       <span className={styles3["nav-item"]}>Setting</span>
                     </a></li>
             
-                    <li><a href="#" className={styles3.logout}>
-                      <i className={`fas bx bxs-log-out ${styles3.fas}`}></i>
-                      <span className={styles3["nav-item"]}>Log out</span>
-                    </a></li>
+                    <li>
+                      <div className={styles3.logout} onClick={logOut}>
+                                                           <button type='button' style={{width:"240px",backgroundColor:"transparent",textAlign:"left",color:" rgb(85, 83, 83)",paddingLeft:"4%",paddingBottom:"4%"}}>
+                                                           <i className={`fas bx bxs-log-out ${styles3.fas}`}></i>
+                                                           <span className={styles3["nav-item"]}>Log out</span>
+                                                           </button>
+                      </div>
+                    </li>
                   </ul>
                 </nav>
             
@@ -103,7 +124,7 @@ function Acustomers() {
   
                       <h4>Orders</h4>
                       <p>count</p>
-                     <h4 className={styles3.count}>Count</h4>                                   
+                     <h4 className={styles3.count}>{cOrderCount}</h4>                                   
                     </div>
                    
                   </div>
@@ -141,7 +162,7 @@ function Acustomers() {
                                 <td>{res.dob}</td>
                                 <td>{res.email}</td>
                                 <td>{res.phone}</td>                   
-                                <td>0</td>                   
+                                <td>{res.cOrderCount}</td>                   
                                 <td><Aviewcustomer uid={res.user}/></td>
                                 </tr>
                                 ))

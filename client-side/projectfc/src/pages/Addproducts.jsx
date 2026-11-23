@@ -1,16 +1,18 @@
 import React from 'react'
-import { useState } from 'react';
+import { useState,useContext } from 'react';
 import Button from 'react-bootstrap/Button';
 import Form from 'react-bootstrap/Form';
 import Modal from 'react-bootstrap/Modal';
 import { toast } from "react-toastify"
 import { addProduct } from '../services/fetchApi';
+import { productContext } from '../contextApi/UserContext';
 
 
 function Addproducts() {
 
     const [product ,setProduct]=useState({name:"",brand:"",color:"",material:"",fit:"",collar:"", sleeves:"",occassion:"",discount:"",price:"",image:"",product_info:""})
     // console.log(product)
+    const {setProductConState}=useContext(productContext)
 
     const header={"Authorization":`Token ${localStorage.getItem("token")}`,"Content-Type":"multi-part/form_data"}
     const {name,brand,color,price}=product;
@@ -37,6 +39,7 @@ function Addproducts() {
         
         addProduct(header,form).then((res)=>{
           // console.log(res.data)
+          setProductConState(res)
           toast.warning("Product added")
           handleClose()
 

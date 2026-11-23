@@ -28,10 +28,10 @@ class UserRegistrationViewSet(ViewSet):
         return Response(f"{u.username} is deleted")
         
 
-
+ 
 class CustomAuthToken(ObtainAuthToken):
     def post(self, request, *args, **kwargs):
-        serializer = self.serializer_class(data=request.data, context={'request': request})
+        serializer = self.serializer_class(data=request.data, context={'request': request})  #AuthTokenSerilaizer
         serializer.is_valid(raise_exception=True)
         user = serializer.validated_data['user']
         token, created = Token.objects.get_or_create(user=user)
@@ -194,9 +194,11 @@ class BagModelView(ModelViewSet):
             return Response(data=serializer.errors)
 
 
-    @action(methods=["DELETE"],detail=False)
+    @action(methods=["DELETE"],detail=True)
     def allitems(self,request,*args,**kwargs):
-        bagitems=bag.objects.all()
+        user=kwargs.get("pk")
+        print(user)
+        bagitems=bag.objects.filter(userprofile=user)
         bagitems.delete()
         return Response("All items got Deleted")
     
@@ -237,12 +239,17 @@ class BagOrderView(ModelViewSet):
     def rowCreation(self,request,*args,**kwargs):
         upid=kwargs.get("pk")
         userprofile=UserProfile.objects.get(id=upid)
+        print(userprofile)
         bagitems=bag.objects.filter(userprofile=userprofile)
+        # for i in bagitems:
+        #     print(i.userprofile,i.product.brand)
+       
         # print(bagitems)
         # bitem=[]
         for i in bagitems:
             user=i.userprofile
             product=i.product
+          
             corder=i.corder
             size=i.size
             count=i.count
@@ -254,6 +261,8 @@ class BagOrderView(ModelViewSet):
                 serializer.save()
             else:
                 print("failed")
+                return Response("failed")
+        # return Response("worked")
         return Response("success")
     
 class CustomerOrderView(ModelViewSet):
@@ -278,7 +287,13 @@ class CustomerOrderView(ModelViewSet):
         order=CustomerOrder.objects.get(id=oid)
         order.status="Delivered"
         order.save()
-        return Response("Delivered")
+        return Response({"msg":"Delivered"})
+
+    @action(methods=["GET"],detail=False)
+    def orderCount(self,request,*args,**kargs):
+        c=CustomerOrder.objects.all().count()
+        return Response(c)
+
     
 class RRModelView(ModelViewSet):
     authentication_classes=[authentication.TokenAuthentication]

@@ -31,6 +31,10 @@ class UserProfile(models.Model):
     #     users=User.objects.all()
     #     count=users.count()
     #     return count
+
+    def cOrderCount(self):
+        corderc=CustomerOrder.objects.filter(puser=self).count()
+        return corderc
     
 
 
