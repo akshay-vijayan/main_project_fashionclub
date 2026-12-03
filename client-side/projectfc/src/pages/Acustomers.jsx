@@ -76,7 +76,7 @@ function Acustomers() {
                     </a></li>
                     <Link style={{margin:"0px",padding:"10px"}} to="/admin"><li><div>                 
                      <i className={`fas bx bxs-shopping-bag ${styles3.fas}`}></i>
-                      <span className={styles3["nav-item"]}>Products</span>
+                      <span className={styles3["nav-item"]}>Product</span>
                     </div> </li></Link> 
                    <Link style={{margin:"0px",padding:"10px"}} to="/Acustomers"><li><div>
                       <i className={`fas fas bx bx-user ${styles3.fas}`}></i>
